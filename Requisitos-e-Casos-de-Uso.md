@@ -297,12 +297,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Sessão do usuário expira(usuário inativo)] --> B[Sistema valida o project_id]
-    B --> C{Sessão pertence à área permitida?}
-    C -- Não --> D[Sistema rejeita a operação]
-    C -- Sim --> E[Sistema remove a pasta raiz da sessão]
-    E --> F[Sistema limpa o estado do frontend]
-    F --> G[Sistema retorna ao estado inicial]
+    A[Sessão do usuário expira] --> B[Sistema valida o project_id]
+    B --> E[Sistema remove a pasta raiz da sessão]
 ```
 
 ---
