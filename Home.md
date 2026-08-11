@@ -1,4 +1,4 @@
-# Verilo Simulator
+# Verilog Simulator
 
 ## Apresentação
 
