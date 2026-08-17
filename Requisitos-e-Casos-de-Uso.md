@@ -22,7 +22,7 @@ O sistema deve extrair cada projeto em uma pasta temporária exclusiva e retorna
 
 **RF04 - Mapear hardware**
 
-O sistema deve permitir que o usuário solicite a síntese e o mapeamento dos arquivos do projeto com o Yosys.
+O sistema deve permitir que o usuário escolha um arquivo pai entre as fontes sintetizáveis e solicite sua síntese e seu mapeamento com o Yosys. Os demais arquivos sintetizáveis devem ser considerados componentes utilizados pelo arquivo pai.
 
 **RF05 - Consultar estrutura mapeada**
 
@@ -101,7 +101,7 @@ O projeto deve possuir ao menos um arquivo `.v` ou `.sv`. Arquivos de testbench 
 
 **RN05 - Pré-condição do mapeamento**
 
-O mapeamento só pode ser executado para uma sessão válida e existente. O Yosys deve receber os arquivos sintetizáveis do projeto e identificar o módulo de topo.
+O mapeamento só pode ser executado para uma sessão válida e existente. O usuário deve selecionar como arquivo pai um arquivo `.v` ou `.sv` sintetizável, que definirá o circuito principal a ser mapeado. O Yosys deve receber também os demais arquivos sintetizáveis para resolver os componentes instanciados pelo arquivo pai e identificar seu módulo de topo.
 
 **RN06 - Pré-condição da simulação**
 
@@ -199,18 +199,22 @@ flowchart TD
 
 **Pré-condição:** deve existir uma sessão com projeto válido.
 
-**Descrição:** Executa o Yosys e apresenta a estrutura lógica obtida dos arquivos sintetizáveis.
+**Descrição:** Permite escolher um arquivo pai, executa o Yosys sobre sua hierarquia e apresenta a estrutura lógica obtida. Os demais arquivos sintetizáveis são utilizados como componentes do circuito principal.
 
 ```mermaid
 flowchart TD
     A[Usuário solicita o mapeamento] --> B[Sistema valida o project_id]
     B --> C[Sistema localiza arquivos sintetizáveis]
-    C --> D[Sistema executa o Yosys]
-    D --> E{Síntese concluída?}
-    E -- Não --> F[Sistema apresenta logs e erros]
-    E -- Sim --> G[Yosys gera relatório e estrutura.json]
-    G --> H[Sistema processa a netlist]
-    H --> I[Sistema exibe módulos, componentes e conexões]
+    C --> D[Usuário escolhe o arquivo pai]
+    D --> E{Arquivo pai é válido?}
+    E -- Não --> F[Sistema solicita outra seleção]
+    F --> D
+    E -- Sim --> G[Sistema executa o Yosys com o arquivo pai e seus componentes]
+    G --> H{Síntese concluída?}
+    H -- Não --> I[Sistema apresenta logs e erros]
+    H -- Sim --> J[Yosys gera relatório e estrutura.json]
+    J --> K[Sistema processa a netlist]
+    K --> L[Sistema exibe módulos, componentes e conexões]
 ```
 
 ---
@@ -297,8 +301,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Sessão do usuário expira] --> B[Sistema valida o project_id]
-    B --> E[Sistema remove a pasta raiz da sessão]
+    A[Usuário solicita a exclusão] --> B[Sistema valida o project_id]
+    B --> C{Sessão pertence à área permitida?}
+    C -- Não --> D[Sistema rejeita a operação]
+    C -- Sim --> E[Sistema remove a pasta raiz da sessão]
+    E --> F[Sistema limpa o estado do frontend]
+    F --> G[Sistema retorna ao estado inicial]
 ```
 
 ---
