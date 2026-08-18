@@ -2,7 +2,7 @@
 
 ## Apresentação
 
-O Verilo Simulator é uma plataforma web para síntese, mapeamento e simulação de projetos digitais descritos em Verilog e SystemVerilog.
+O Verilog Simulator é uma plataforma web para síntese, mapeamento e simulação de projetos digitais descritos em Verilog e SystemVerilog.
 
 O sistema tem como objetivo facilitar a análise didática de circuitos digitais. O usuário envia uma pasta compactada com os arquivos do projeto, solicita o mapeamento do hardware com o Yosys e executa a simulação com o Icarus Verilog.
 
